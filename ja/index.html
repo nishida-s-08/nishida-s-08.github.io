@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>名前の横丁、海沿いの電車、夜の屋台。ブラウザで開くだけの小さな場所</title>
+<meta name="description" content="登録なし、無料で開けるページを集めました。看板が全部自分の名前になる横丁、海沿いの電車に乗る集中タイマー、片づけると開店する屋台、半分に割って見る身近な物。"><meta name="theme-color" content="#17120f">
+<link rel="canonical" href="https://nishida-s-08.github.io/ja/"><link rel="alternate" hreflang="en" href="https://nishida-s-08.github.io/"><link rel="alternate" hreflang="ja" href="https://nishida-s-08.github.io/ja/">
+<meta property="og:title" content="名前の横丁、海沿いの電車、夜の屋台。ブラウザで開くだけの小さな場所"><meta property="og:description" content="登録なし、無料で開けるページを集めました。看板が全部自分の名前になる横丁、海沿いの電車に乗る集中タイマー、片づけると開店する屋台、半分に割って見る身近な物。"><meta property="og:image" content="https://nishida-s-08.github.io/media/alley-ja.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='11' ry='13' fill='%23e8502f'/%3E%3Cpath d='M9 4h14M9 28h14' stroke='%23231a15' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="alley">
+<video src="../media/alley-ja.mp4" poster="../media/alley-ja.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<a class="lang" href="../" lang="en">English</a>
+<div class="ask">
+<h1>看板が全部、あなたの名前になる横丁</h1>
+<p>名前を入れてボタンを押すと、提灯に灯りが入ります。画像と短い動画で保存もできます。</p>
+<form action="https://nishida-s-08.github.io/yokocho/?lang=ja"><label for="n">名前</label><div><input id="n" maxlength="20" autocomplete="off" placeholder="えま"><button>横丁を開く</button></div></form>
+</div>
+</header>
+<main>
+<section class="train"><a class="pic" href="https://nishida-s-08.github.io/seaside-local/?lang=ja" tabindex="-1"><video src="../media/train.mp4" poster="../media/train.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div><h2>電車に乗って、集中する時間をはかる</h2><p>作業する長さを選んで、窓ぎわの席へ。海が流れて空の色が変わり、時間になると次の駅に着きます。</p><a class="go" href="https://nishida-s-08.github.io/seaside-local/?lang=ja">電車に乗る</a></div></section>
+<section class="stall"><div><h2>やることを終えると、屋台が開く</h2><p>1つ終えるたびに灯りが1つ増えて、全部終えるとのれんが出ます。書いた内容は、お使いのブラウザの中だけに残ります。画面の文字は英語です。</p><a class="go" href="https://nishida-s-08.github.io/night-stall/">仕込みを始める</a></div><a class="pic" href="https://nishida-s-08.github.io/night-stall/" tabindex="-1"><video src="../media/stall.mp4" poster="../media/stall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a></section>
+<section class="cut"><h2>この中は、どうなっている？</h2><p>スクロールすると、目の前で開いていきます。</p><ul><li><a href="https://nishida-s-08.github.io/cutaway-video/ja/zipper/"><img src="../media/zipper.jpg" alt="" width="900" height="675" loading="lazy">ファスナーが閉まるしくみ</a></li><li><a href="https://nishida-s-08.github.io/cutaway-video/ja/lock/"><img src="../media/lock.jpg" alt="" width="900" height="675" loading="lazy">鍵で錠が開くしくみ</a></li><li><a href="https://nishida-s-08.github.io/cutaway-video/ja/moka-pot/"><img src="../media/moka-pot.jpg" alt="" width="900" height="675" loading="lazy">モカポットでコーヒーができるしくみ</a></li><li><a href="https://nishida-s-08.github.io/cutaway-video/ja/music-box/"><img src="../media/music-box.jpg" alt="" width="900" height="675" loading="lazy">オルゴールが鳴るしくみ</a></li></ul></section>
+<section class="watch"><a class="pic" href="https://nishida-s-08.github.io/long-exposure/" tabindex="-1"><video src="../media/watch.mp4" poster="../media/watch.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div><h2>three.js を使う人へ</h2><p>この時計は、ふつうの three.js の場面を、光とレンズを少しずつ動かしながら何度も描いて重ねた物です。そのためのコードは1ファイルです。</p><a class="go" href="https://nishida-s-08.github.io/long-exposure/">違いを見る</a> <a class="go" href="https://github.com/nishida-s-08/long-exposure">コードを読む</a></div></section>
+</main>
+<footer><p>どれも無料で、登録もいりません。ソースコードも公開しています： <a href="https://github.com/nishida-s-08">GitHub</a></p></footer>
+<script>
+document.querySelector('form').onsubmit = (e) => { e.preventDefault(); const f = e.target, n = f.querySelector('input'); location.href = f.action + '#n=' + encodeURIComponent(n.value.trim() || n.placeholder) }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+if (!still) { const o = new IntersectionObserver((a) => a.forEach((x) => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { threshold: .2 }); document.querySelectorAll('video').forEach((v) => o.observe(v)) }
+</script>
+</body>
+</html>

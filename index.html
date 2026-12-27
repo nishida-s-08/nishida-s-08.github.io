@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A Japanese alley, a train window and a ramen stall, all in your browser</title>
+<meta name="description" content="Free things to open in a browser. An alley where every sign carries your name, a focus timer that is a slow train by the sea, a to-do list that opens a ramen stall, and everyday objects cut in half."><meta name="theme-color" content="#17120f">
+<link rel="canonical" href="https://nishida-s-08.github.io/"><link rel="alternate" hreflang="en" href="https://nishida-s-08.github.io/"><link rel="alternate" hreflang="ja" href="https://nishida-s-08.github.io/ja/">
+<meta property="og:title" content="A Japanese alley, a train window and a ramen stall, all in your browser"><meta property="og:description" content="Free things to open in a browser. An alley where every sign carries your name, a focus timer that is a slow train by the sea, a to-do list that opens a ramen stall, and everyday objects cut in half."><meta property="og:image" content="https://nishida-s-08.github.io/media/alley.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='11' ry='13' fill='%23e8502f'/%3E%3Cpath d='M9 4h14M9 28h14' stroke='%23231a15' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="alley">
+<video src="media/alley.mp4" poster="media/alley.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+<a class="lang" href="ja/" lang="ja">日本語</a>
+<div class="ask">
+<h1>Every sign in this alley can be your name</h1>
+<p>Type it, press the button, and the lanterns come on. You can save the picture or a short video.</p>
+<form action="https://nishida-s-08.github.io/yokocho/"><label for="n">Your name</label><div><input id="n" maxlength="20" autocomplete="off" placeholder="Emma"><button>Open the alley</button></div></form>
+</div>
+</header>
+<main>
+<section class="train"><a class="pic" href="https://nishida-s-08.github.io/seaside-local/" tabindex="-1"><video src="media/train.mp4" poster="media/train.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div><h2>A focus timer you ride</h2><p>Pick how long you want to work and take a window seat. The sea goes by, the light changes, and the train pulls into the next stop when your time is up.</p><a class="go" href="https://nishida-s-08.github.io/seaside-local/">Board the train</a></div></section>
+<section class="stall"><div><h2>Finish your list and the stall opens</h2><p>Each thing you tick off lights another lamp. Clear them all and the curtain goes up. Your list stays in your own browser.</p><a class="go" href="https://nishida-s-08.github.io/night-stall/">Start tonight’s prep</a></div><a class="pic" href="https://nishida-s-08.github.io/night-stall/" tabindex="-1"><video src="media/stall.mp4" poster="media/stall.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a></section>
+<section class="cut"><h2>What is going on inside these?</h2><p>Scroll and each one comes apart in front of you.</p><ul><li><a href="https://nishida-s-08.github.io/cutaway-video/zipper/"><img src="media/zipper.jpg" alt="" width="900" height="675" loading="lazy">How a zipper closes</a></li><li><a href="https://nishida-s-08.github.io/cutaway-video/lock/"><img src="media/lock.jpg" alt="" width="900" height="675" loading="lazy">How a key opens a lock</a></li><li><a href="https://nishida-s-08.github.io/cutaway-video/moka-pot/"><img src="media/moka-pot.jpg" alt="" width="900" height="675" loading="lazy">How a moka pot makes coffee</a></li><li><a href="https://nishida-s-08.github.io/cutaway-video/music-box/"><img src="media/music-box.jpg" alt="" width="900" height="675" loading="lazy">How a music box plays</a></li></ul></section>
+<section class="watch"><a class="pic" href="https://nishida-s-08.github.io/long-exposure/" tabindex="-1"><video src="media/watch.mp4" poster="media/watch.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></a><div><h2>For people who use three.js</h2><p>The watch is an ordinary three.js scene that has been drawn many times over, with the light and the lens moved a little each time. The code that does it is one file.</p><a class="go" href="https://nishida-s-08.github.io/long-exposure/">See the difference</a> <a class="go" href="https://github.com/nishida-s-08/long-exposure">Read the code</a></div></section>
+</main>
+<footer><p>Everything here is free, needs no account, and has its source on <a href="https://github.com/nishida-s-08">GitHub</a>.</p></footer>
+<script>
+document.querySelector('form').onsubmit = (e) => { e.preventDefault(); const f = e.target, n = f.querySelector('input'); location.href = f.action + '#n=' + encodeURIComponent(n.value.trim() || n.placeholder) }
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+if (!still) { const o = new IntersectionObserver((a) => a.forEach((x) => x.isIntersecting ? x.target.play().catch(() => {}) : x.target.pause()), { threshold: .2 }); document.querySelectorAll('video').forEach((v) => o.observe(v)) }
+</script>
+</body>
+</html>
